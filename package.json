@@ -30,8 +30,8 @@
     "@codemirror/lang-html": "^6.0.0",
     "@codemirror/language": "^6.0.0",
     "@codemirror/state": "^6.0.0",
-    "@lezer/common": "^1.0.0",
-    "@lezer/php": "^1.0.0"
+    "@exercism/lezer-php": "file:../lezer-php",
+    "@lezer/common": "^1.0.0"
   },
   "devDependencies": {
     "@codemirror/buildhelper": "^1.0.0"

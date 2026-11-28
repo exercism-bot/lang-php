@@ -25,7 +25,10 @@ to communication around the project.
 
 This is Exercism's fork of `@codemirror/lang-php`, published as
 `@exercism/codemirror-lang-php`. Our changes live on the `exercism`
-branch. The grammar is still the official `@lezer/php`.
+branch. The grammar comes from Exercism's fork of `@lezer/php`,
+`@exercism/lezer-php`, which parses a few things the official grammar
+rejects (`function from()`, `foreach ($xs as &$x)` and mixed-case
+`Class` and `Static`).
 
 The fork adds completion to `php()`:
 

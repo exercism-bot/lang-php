@@ -1,4 +1,4 @@
-import {parser} from "@lezer/php"
+import {parser} from "@exercism/lezer-php"
 import {parseMixed} from "@lezer/common"
 import {html} from "@codemirror/lang-html"
 import {indentNodeProp, continuedIndent, delimitedIndent, foldNodeProp, foldInside,
