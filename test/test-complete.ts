@@ -1,12 +1,19 @@
-import {EditorState} from "@codemirror/state"
+import {EditorState, Extension} from "@codemirror/state"
+import {ensureSyntaxTree} from "@codemirror/language"
 import {CompletionContext, CompletionResult, CompletionSource} from "@codemirror/autocomplete"
 import {phpLanguage, php, localCompletionSource} from "@exercism/codemirror-lang-php"
 import ist from "ist"
 
-function state(doc: string) {
+function state(doc: string, extensions: Extension = phpLanguage) {
   let cur = doc.indexOf("|")
   doc = doc.slice(0, cur) + doc.slice(cur + 1)
-  return {cur, state: EditorState.create({doc, selection: {anchor: cur}, extensions: [phpLanguage]})}
+  let s = EditorState.create({doc, selection: {anchor: cur}, extensions})
+  // EditorState.create parses for at most 20ms and leaves the rest of
+  // the parse to the background. On a busy machine the tree would stop
+  // short of the cursor. Finish the parse, and apply an empty
+  // transaction so that syntaxTree(state) returns the full tree.
+  ensureSyntaxTree(s, doc.length, 5000)
+  return {cur, state: s.update({}).state}
 }
 
 function labels(result: CompletionResult | null, filter?: (label: string) => boolean) {
@@ -30,9 +37,7 @@ function getExp(doc: string) {
 // Runs every completion source that php() registers, and returns the labels
 // that match the word before the cursor.
 function getAll(doc: string) {
-  let cur = doc.indexOf("|")
-  doc = doc.slice(0, cur) + doc.slice(cur + 1)
-  let st = EditorState.create({doc, selection: {anchor: cur}, extensions: [php()]})
+  let {cur, state: st} = state(doc, php())
   let found: string[] = []
   for (let source of st.languageDataAt<CompletionSource>("autocomplete", cur)) {
     let result = source(new CompletionContext(st, cur, false)) as CompletionResult | null
