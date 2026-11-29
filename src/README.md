@@ -24,14 +24,13 @@ to communication around the project.
 This is Exercism's fork of `@codemirror/lang-php`, published as
 `@exercism/codemirror-lang-php`. Our changes live on the `exercism`
 branch. The grammar comes from Exercism's fork of `@lezer/php`,
-`@exercism/lezer-php`, which parses a few things the official grammar
-rejects (`function from()`, `foreach ($xs as &$x)` and mixed-case
+`@exercism/lezer-php`, which parses a few things that are errors in the official grammar (`function from()`, `foreach ($xs as &$x)` and mixed-case
 `Class` and `Static`).
 
 The fork adds completion to `php()`:
 
 - keywords, types, and the built-in functions, classes and constants
-  that PHP solutions use most often
+  that are used most often in PHP solutions
 - snippets for functions, methods, classes, loops, `if`, `switch`,
   `match` and `try`
 - the names declared in the file: functions, classes, interfaces,
@@ -42,10 +41,8 @@ The fork adds completion to `php()`:
   `self::`, `static::`, `parent::` or a class name, its static
   members, constants and enum cases
 
-PHP variables belong to the whole function, so a function sees its own
-variables but not the ones at the top level of the file. An arrow
-function also sees the variables around it. Completion stays quiet
-inside strings and comments.
+PHP variables belong to the whole function, so a function sees only its own variables, and none of the variables at the top level of the file. An arrow
+function also sees the variables around it. Completion offers nothing inside strings and comments.
 
 ## Usage
 
